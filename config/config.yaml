@@ -1,0 +1,87 @@
+# ============================================================
+# Hadoop Monitor — Centralized Configuration
+# Values here are overridden by environment variables
+# ============================================================
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topics:
+    node_metrics: "node-metrics"
+    yarn_jobs: "yarn-jobs"
+    alerts: "alerts"
+  consumer_group: "hadoop-monitor-group"
+  auto_offset_reset: "latest"
+
+database:
+  url: "postgresql+asyncpg://hadoop_monitor:hadoop_secret@localhost:5432/hadoop_metrics"
+  pool_size: 20
+  max_overflow: 10
+  pool_timeout: 30
+
+yarn:
+  rm_host: "localhost"
+  rm_port: 8088
+  poll_interval_seconds: 15
+  request_timeout_seconds: 10
+
+alerts:
+  cpu_threshold_percent: 85
+  memory_threshold_percent: 90
+  disk_threshold_percent: 85
+  imbalance_cv_threshold: 0.30
+  node_timeout_seconds: 60
+  cooldown_seconds: 300
+
+  notifications:
+    slack:
+      enabled: false
+      webhook_url: ""
+    email:
+      enabled: false
+      smtp_host: "smtp.gmail.com"
+      smtp_port: 587
+      from_addr: ""
+      to_addr: ""
+
+ml:
+  anomaly:
+    algorithm: "IsolationForest"
+    contamination: 0.05
+    n_estimators: 100
+    retrain_interval_minutes: 30
+    training_window_hours: 6
+    min_training_samples: 50
+
+  forecasting:
+    algorithm: "Ridge"
+    polynomial_degree: 2
+    forecast_horizons_minutes: [15, 30, 60]
+    retrain_interval_minutes: 30
+    training_window_hours: 12
+    min_training_samples: 20
+
+scheduler_sim:
+  default_n_jobs: 50
+  cluster_vcores: 32
+  cluster_memory_mb: 65536
+  queue_capacities:
+    high-priority: 0.40
+    default: 0.40
+    batch: 0.20
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:80"
+  log_level: "INFO"
+
+collection:
+  interval_seconds: 5
+  metrics:
+    - cpu
+    - memory
+    - disk
+    - network
+    - processes
